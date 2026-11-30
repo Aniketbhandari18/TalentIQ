@@ -1,4 +1,9 @@
-import { EducationLevel, Experience, SkillGroupType } from "@prisma/client";
+import {
+  EducationLevel,
+  Experience,
+  GradeType,
+  SkillGroupType,
+} from "@prisma/client";
 import { RANKING_CONFIG } from "./ranking/config";
 
 const MONTHS = [
@@ -22,6 +27,13 @@ function monthIndex(date: Date) {
 
 export function formatDate(date: Date) {
   return `${MONTHS[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
+}
+
+export function formatMonthYear(iso: string | null) {
+  if (!iso) return "Present";
+  const d = new Date(iso);
+  if (!Number.isFinite(d.getTime())) return iso;
+  return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 }
 
 export function formatFileSize(bytes: number) {
@@ -50,6 +62,18 @@ export function formatRelative(date: Date, now = new Date()) {
  * Total experience derived from Experience records.
  * Overlapping roles are merged so concurrent jobs are not double-counted.
  */
+export function experienceMonths(
+  exp: Pick<Experience, "startDate" | "endDate">,
+  now = new Date(),
+) {
+  if (!exp.startDate) return 0;
+  const start = monthIndex(new Date(exp.startDate));
+  const end = monthIndex(exp.endDate ? new Date(exp.endDate) : now);
+  return Number.isFinite(start) && Number.isFinite(end)
+    ? Math.max(0, end - start + 1)
+    : 0;
+}
+
 export function totalExperienceMonths(
   experience: Array<Pick<Experience, "startDate" | "endDate">>,
   now = new Date(),
@@ -223,6 +247,11 @@ export const EDUCATION_LEVEL_LABEL: Record<EducationLevel, string> = {
   DOCTORATE: "Doctorate",
   OTHER: "Other",
 };
+
+export function formatGrade(gradeType: GradeType | null, grade: number | null) {
+  if (gradeType == null || grade == null) return null;
+  return gradeType === "CGPA" ? `${grade.toFixed(2)} CGPA` : `${grade}%`;
+}
 
 export const SKILL_GROUP_TYPE_INFO: Record<
   SkillGroupType,
