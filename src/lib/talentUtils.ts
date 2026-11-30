@@ -1,4 +1,4 @@
-import { Experience } from "@prisma/client";
+import { EducationLevel, Experience, SkillGroupType } from "@prisma/client";
 import { RANKING_CONFIG } from "./ranking/config";
 
 const MONTHS = [
@@ -212,3 +212,32 @@ export function mergeExperiencePeriods(
 
   return mergedPeriods;
 }
+
+export const EDUCATION_LEVEL_LABEL: Record<EducationLevel, string> = {
+  SECONDARY: "Secondary",
+  HIGHER_SECONDARY: "Higher secondary",
+  DIPLOMA: "Diploma",
+  ASSOCIATE: "Associate",
+  UNDERGRADUATE: "Undergraduate",
+  POSTGRADUATE: "Postgraduate",
+  DOCTORATE: "Doctorate",
+  OTHER: "Other",
+};
+
+export const SKILL_GROUP_TYPE_INFO: Record<
+  SkillGroupType,
+  { label: string; description: string }
+> = {
+  ALL: {
+    label: "All required",
+    description: "Every skill in this group is required.",
+  },
+  ANY: {
+    label: "Any one required",
+    description: "At least one skill in this group is required.",
+  },
+  PREFERRED: {
+    label: "Preferred",
+    description: "Nice to have — not mandatory.",
+  },
+};
