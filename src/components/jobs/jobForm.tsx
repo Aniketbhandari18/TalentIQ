@@ -53,7 +53,12 @@ export function JobForm({ job, onSubmit }: Props) {
               title: "",
               description: "",
             });
-            router.push(`/jobs/${result.jobId}`);
+
+            if (activate) {
+              router.push(`/jobs/${result.jobId}/matches`);
+            } else {
+              router.push(`/jobs/${result.jobId}`);
+            }
           } else {
             toast.error(result.message);
           }
