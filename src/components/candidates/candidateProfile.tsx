@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -41,6 +41,7 @@ import {
 } from "@/lib/talentUtils";
 import { SkillEvidence } from "./skillEvidence";
 import { capitalizeName } from "@/lib/capitalize";
+import { useBreadcrumbContext } from "../app/BreadcrumbContext";
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -70,7 +71,12 @@ export default function CandidateProfile({
   resumeSignedUrl,
   resumeDownloadUrl,
 }: CandidateProfileProps) {
+  const { setCandidateName } = useBreadcrumbContext();
   const [preview, setPreview] = useState(false);
+
+  useEffect(() => {
+    setCandidateName(capitalizeName(candidate.name ?? "Unnamed Candidate"));
+  }, [candidate.name, setCandidateName]);
 
   const resume = candidate.resume;
 

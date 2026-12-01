@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Prisma } from "@prisma/client";
@@ -46,6 +46,7 @@ import {
   formatRelative,
 } from "@/lib/talentUtils";
 import { JobConfirmDialogs, activateJob } from "@/components/jobs/jobActions";
+import { useBreadcrumbContext } from "../app/BreadcrumbContext";
 
 type JobDetailsJob = Prisma.JobGetPayload<{
   include: {
@@ -106,6 +107,12 @@ export default function JobDetailsView({
   latestMatchCreatedAt,
   topMatches,
 }: JobDetailsViewProps) {
+  const { setJobTitle } = useBreadcrumbContext();
+
+  useEffect(() => {
+    setJobTitle(job.title);
+  }, [job.title, setJobTitle]);
+
   const [confirm, setConfirm] = useState<null | "delete" | "close">(null);
   const [isEvaluating, setIsEvaluating] = useState(false);
   const [isActivating, setIsActivating] = useState(false);

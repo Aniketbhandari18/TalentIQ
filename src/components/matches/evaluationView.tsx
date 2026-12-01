@@ -29,6 +29,8 @@ import { ScoreBar, ScoreRing } from "@/components/shared/status";
 
 import { formatExperience, totalExperienceMonths } from "@/lib/talentUtils";
 import { capitalizeName } from "@/lib/capitalize";
+import { useBreadcrumbContext } from "../app/BreadcrumbContext";
+import { useEffect } from "react";
 
 type EvaluationJob = Prisma.JobGetPayload<{
   include: {
@@ -212,6 +214,13 @@ export default function EvaluationView({
   prevId,
   nextId,
 }: EvaluationViewProps) {
+  const { setJobTitle, setCandidateName } = useBreadcrumbContext();
+
+  useEffect(() => {
+    setJobTitle(job.title);
+    setCandidateName(capitalizeName(candidate.name ?? "Unnamed Candidate"));
+  }, [job.title, setJobTitle]);
+
   const tier = matchTier(result.overallScore);
 
   const reviewFlags = getReviewFlags({
@@ -817,7 +826,8 @@ function Check({ label, value }: { label: string; value: boolean | null }) {
 
   return (
     <span className={`rounded-md px-2 py-0.5 ${className}`}>
-      {label}: {value === true ? "Yes" : value === false ? "No" : "Unknown"}
+      {label}:{" "}
+      {value === true ? "Yes" : value === false ? "No" : "Not specified"}
     </span>
   );
 }

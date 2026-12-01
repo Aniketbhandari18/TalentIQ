@@ -109,7 +109,16 @@ function useBreadcrumbs(candidateName?: string, jobTitle?: string) {
       });
 
       if (parts[2] === "matches") {
-        crumbs.push({ label: "Matches" });
+        crumbs.push({
+          label: "Matches",
+          href: parts[3] ? `/jobs/${parts[1]}/matches` : undefined,
+        });
+
+        if (parts[3]) {
+          crumbs.push({
+            label: candidateName || "Candidate",
+          });
+        }
       }
 
       if (parts[2] === "edit") {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -62,6 +62,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "../ui/tooltip";
+import { useBreadcrumbContext } from "../app/BreadcrumbContext";
 
 type SortKey =
   | "overallScore"
@@ -120,6 +121,12 @@ export default function MatchesView({
   candidatesCount,
   candidateMatchCount,
 }: MatchesViewProps) {
+  const { setJobTitle } = useBreadcrumbContext();
+
+  useEffect(() => {
+    setJobTitle(job.title);
+  }, [job.title, setJobTitle]);
+
   const router = useRouter();
 
   const [query, setQuery] = useState("");
