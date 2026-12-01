@@ -265,82 +265,88 @@ export const matchCandidates = inngest.createFunction(
               });
 
               // ---- Persist (replace any previous match for this pair) -------
-              await prisma.$transaction(async (tx) => {
-                await tx.candidateMatch.deleteMany({
-                  where: { jobId, candidateId: candidate.id },
-                });
+              await prisma.$transaction(
+                async (tx) => {
+                  await tx.candidateMatch.deleteMany({
+                    where: { jobId, candidateId: candidate.id },
+                  });
 
-                await tx.candidateMatch.create({
-                  data: {
-                    jobId,
-                    candidateId: candidate.id,
-                    overallScore: match.overallScore,
-                    skillScore: match.skillScore,
-                    educationScore: match.educationScore,
-                    experienceScore: match.experienceScore,
-                    responsibilityScore: match.responsibilityScore,
+                  await tx.candidateMatch.create({
+                    data: {
+                      jobId,
+                      candidateId: candidate.id,
+                      overallScore: match.overallScore,
+                      skillScore: match.skillScore,
+                      educationScore: match.educationScore,
+                      experienceScore: match.experienceScore,
+                      responsibilityScore: match.responsibilityScore,
 
-                    skillGroups: {
-                      create: skills.groups.map((g) => ({
-                        category: g.category,
-                        requirementType: g.requirementType,
-                        score: g.score,
-                        totalCount: g.totalSkills,
-                        matchedCount: g.matchedSkills,
-                        demonstratedCount: g.demonstratedSkills,
-                        listedCount: g.listedSkills,
-                        missingCount: g.missingSkills,
-                        skillResults: {
-                          create: g.requirements.map((r) => ({
-                            name: r.name,
-                            normalizedName: r.normalizedName,
-                            evidenceType: r.evidenceType,
-                            evidenceSource: r.evidenceSource,
-                            credit: r.credit,
-                            evidenceTitle: r.evidenceTitle,
-                            evidence: r.evidence,
-                            companyName: r.companyName,
-                          })),
-                        },
-                      })),
-                    },
-
-                    ...(education && education.score !== null
-                      ? {
-                          educationEvaluation: {
-                            create: {
-                              ...mapEducation(education),
-                              score: education.score,
-                            },
+                      skillGroups: {
+                        create: skills.groups.map((g) => ({
+                          category: g.category,
+                          requirementType: g.requirementType,
+                          score: g.score,
+                          totalCount: g.totalSkills,
+                          matchedCount: g.matchedSkills,
+                          demonstratedCount: g.demonstratedSkills,
+                          listedCount: g.listedSkills,
+                          missingCount: g.missingSkills,
+                          skillResults: {
+                            create: g.requirements.map((r) => ({
+                              name: r.name,
+                              normalizedName: r.normalizedName,
+                              evidenceType: r.evidenceType,
+                              evidenceSource: r.evidenceSource,
+                              credit: r.credit,
+                              evidenceTitle: r.evidenceTitle,
+                              evidence: r.evidence,
+                              companyName: r.companyName,
+                            })),
                           },
-                        }
-                      : {}),
+                        })),
+                      },
 
-                    ...(experience.score !== null
-                      ? {
-                          experienceEvaluation: {
-                            create: {
-                              score: experience.score,
-                              totalWorkExperience: totalYears,
-                              meetsMinimumExperience:
-                                job.minExperience === null
-                                  ? null
-                                  : totalYears >= job.minExperience,
-                              meetsMaximumExperience:
-                                job.maxExperience === null
-                                  ? null
-                                  : totalYears <= job.maxExperience,
+                      ...(education && education.score !== null
+                        ? {
+                            educationEvaluation: {
+                              create: {
+                                ...mapEducation(education),
+                                score: education.score,
+                              },
                             },
-                          },
-                        }
-                      : {}),
+                          }
+                        : {}),
 
-                    responsibilityMatches: {
-                      create: mapResponsibilities(responsibilities),
+                      ...(experience.score !== null
+                        ? {
+                            experienceEvaluation: {
+                              create: {
+                                score: experience.score,
+                                totalWorkExperience: totalYears,
+                                meetsMinimumExperience:
+                                  job.minExperience === null
+                                    ? null
+                                    : totalYears >= job.minExperience,
+                                meetsMaximumExperience:
+                                  job.maxExperience === null
+                                    ? null
+                                    : totalYears <= job.maxExperience,
+                              },
+                            },
+                          }
+                        : {}),
+
+                      responsibilityMatches: {
+                        create: mapResponsibilities(responsibilities),
+                      },
                     },
-                  },
-                });
-              });
+                  });
+                },
+                {
+                  maxWait: 10_000,
+                  timeout: 20_000,
+                },
+              );
 
               console.log("Match saved successfully:", candidate.id);
 

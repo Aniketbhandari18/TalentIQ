@@ -51,15 +51,49 @@ export const RANKING_CONFIG = {
       // wrongDegreeButAcceptedField: 0.35,
       // acceptedDegreeWrongFieldMandatory: 0.25,
       acceptedDegreeFieldOk: 1.0,
-      acceptedDegreeAndRelatedField: 0.6,
-      acceptedDegreeWrongFieldOptional: 0.5,
+      acceptedDegreeAndRelatedField: 0.8, // .6
+      acceptedDegreeWrongFieldOptional: 0.75, // .5
       acceptedDegreeWrongFieldMandatory: 0.25,
+
+      fieldOnly: {
+        exact: 1.0,
+        related: 0.9,
+      },
+
+      /**
+       * Used when the candidate's degree is NOT in the JD's acceptedDegrees list.
+       *
+       * mandatory:
+       *   The JD describes the specified degree as required.
+       *
+       * optional:
+       *   The JD describes the specified degree as preferred or optional.
+       *
+       * allowed:
+       *   The JD explicitly allows related/alternative degrees.
+       *
+       * notAllowed:
+       *   The JD does not explicitly allow related/alternative degrees.
+       *   Candidates can still receive partial credit because TalentIQ
+       *   ranks candidates rather than enforcing eligibility.
+       *
+       * exact:
+       *   Candidate's field exactly matches a field listed in
+       *   relatedDegreeFieldsOfStudy.
+       *
+       * related:
+       *   Candidate's field is related according to fieldMapping,
+       *   but is not an exact match.
+       *
+       * These credits apply only to the degree/field component,
+       * not directly to the overall candidate score.
+       */
 
       alternativeDegree: {
         mandatory: {
           allowed: {
-            exact: 0.6,
-            related: 0.4,
+            exact: 0.85, // .6
+            related: 0.7, // .4
           },
           notAllowed: {
             exact: 0.35,
@@ -68,12 +102,12 @@ export const RANKING_CONFIG = {
         },
         optional: {
           allowed: {
-            exact: 0.8,
-            related: 0.6,
+            exact: 0.9, //.8
+            related: 0.8, //.6
           },
           notAllowed: {
-            exact: 0.6,
-            related: 0.4,
+            exact: 0.65, //.6
+            related: 0.55, //.4
           },
         },
       },

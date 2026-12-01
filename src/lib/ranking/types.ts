@@ -124,7 +124,11 @@ export interface JobEducationRequirementInput {
 export interface DegreeFieldResult {
   educationRecordId: string;
   score: number;
-  matchType: "ACCEPTED_DEGREE" | "ALTERNATIVE_DEGREE" | "NO_MATCH";
+  matchType:
+    | "ACCEPTED_DEGREE"
+    | "ALTERNATIVE_DEGREE"
+    | "FIELD_ONLY"
+    | "NO_MATCH";
 
   matchedDegree: string | null;
   candidateDegree: string;

@@ -118,7 +118,39 @@ export function scoreDegreeField({
     };
   }
 
-  // Alternative degree
+  // No specific accepted degree was listed in the JD.
+  // Evaluate the candidate's field directly without alternative-degree penalties.
+  if (requirement.acceptedDegrees.length === 0) {
+    const fieldMatch = candidate.normalizedFieldOfStudy
+      ? matchEducationField(
+          candidate.normalizedFieldOfStudy,
+          requirement.normalizedRelatedDegreeFieldsOfStudy,
+          fieldMapping,
+        )
+      : "NONE";
+
+    let score = 0;
+
+    if (fieldMatch === "EXACT") {
+      score = credit.fieldOnly.exact * 100;
+    } else if (fieldMatch === "RELATED") {
+      score = credit.fieldOnly.related * 100;
+    }
+
+    return {
+      educationRecordId: candidate.id,
+      score,
+      matchType: score > 0 ? "FIELD_ONLY" : "NO_MATCH",
+      matchedDegree: null,
+      candidateDegree: candidate.degreeName,
+      candidateFieldOfStudy: candidate.fieldOfStudy,
+      fieldMatch,
+    };
+  }
+
+  // Alternative degree:
+  // This section applies only when the JD explicitly lists accepted degrees,
+  // but the candidate's degree is not one of them.
   if (requirement.normalizedRelatedDegreeFieldsOfStudy.length === 0) {
     return {
       educationRecordId: candidate.id,
@@ -249,7 +281,7 @@ export function evaluateEducation({
   const meetsMinimumLevel = levelScore === null ? null : levelScore === 100;
 
   const acceptedDegreeMatched =
-    degreeFieldScore === null
+    degreeFieldScore === null || requirement.acceptedDegrees.length === 0
       ? null
       : bestDegreeFieldMatch?.matchType === "ACCEPTED_DEGREE";
 
