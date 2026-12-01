@@ -650,7 +650,7 @@ function ExperienceCard({
         <>
           <p className="text-sm">
             <span className="font-semibold tabular-nums">
-              {experience.totalWorkExperience}
+              {experience.totalWorkExperience.toFixed(1)}
             </span>{" "}
             years of derived work experience
             {job.minExperience != null || job.maxExperience != null ? (
