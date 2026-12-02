@@ -47,6 +47,7 @@ import {
 } from "@/lib/talentUtils";
 import { JobConfirmDialogs, activateJob } from "@/components/jobs/jobActions";
 import { useBreadcrumbContext } from "../app/BreadcrumbContext";
+import ReactMarkdown from "react-markdown";
 
 type JobDetailsJob = Prisma.JobGetPayload<{
   include: {
@@ -423,9 +424,40 @@ export default function JobDetailsView({
           </SectionCard>
 
           <SectionCard title="Description">
-            <p className="whitespace-pre-line text-sm leading-relaxed text-foreground/80">
-              {job.description}
-            </p>
+            <div className="text-sm text-foreground/80">
+              <ReactMarkdown
+                components={{
+                  h1: ({ children }) => (
+                    <h1 className="mb-4 text-2xl font-bold text-foreground">
+                      {children}
+                    </h1>
+                  ),
+                  h2: ({ children }) => (
+                    <h2 className="mb-3 mt-6 text-xl font-semibold text-foreground">
+                      {children}
+                    </h2>
+                  ),
+                  p: ({ children }) => (
+                    <p className="mb-4 leading-7">{children}</p>
+                  ),
+                  ul: ({ children }) => (
+                    <ul className="mb-4 ml-6 list-disc space-y-2">
+                      {children}
+                    </ul>
+                  ),
+                  li: ({ children }) => (
+                    <li className="leading-7">{children}</li>
+                  ),
+                  strong: ({ children }) => (
+                    <strong className="font-semibold text-foreground">
+                      {children}
+                    </strong>
+                  ),
+                }}
+              >
+                {job.description}
+              </ReactMarkdown>
+            </div>
           </SectionCard>
 
           <SectionCard title="Responsibilities">

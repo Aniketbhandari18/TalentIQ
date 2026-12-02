@@ -194,3 +194,72 @@
 @utility text-balance-pretty {
   text-wrap: balance;
 }
+
+.job-description-editor .tiptap {
+  min-height: 20rem;
+  outline: none;
+  line-height: 1.7;
+}
+
+.job-description-editor .tiptap h1 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.job-description-editor .tiptap h1:first-child {
+  margin-top: 0;
+}
+
+.job-description-editor .tiptap h2 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.job-description-editor .tiptap h3 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.job-description-editor .tiptap p {
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.job-description-editor .tiptap ul {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+  list-style-type: disc;
+}
+
+.job-description-editor .tiptap ol {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+  list-style-type: decimal;
+}
+
+.job-description-editor .tiptap li {
+  padding-left: 0.25rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.job-description-editor .tiptap strong {
+  font-weight: 600;
+}
+
+.job-description-editor .tiptap blockquote {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--border);
+  color: var(--muted-foreground);
+}

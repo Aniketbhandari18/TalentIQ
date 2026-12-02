@@ -1,20 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { FormProvider, useForm } from "react-hook-form";
+import { Controller, FormProvider, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, Loader2, Rocket, Save } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { PageHeader, SectionCard } from "@/components/shared/primitives";
 import { z } from "zod/v4";
 import { Job } from "@prisma/client";
 import { jobFormSchema } from "@/lib/zodSchemas/jobFormSchema";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { JobDescriptionEditor } from "./jobDescriptionEditor";
 
 type Props = {
   job?: Job;
@@ -131,12 +131,16 @@ export function JobForm({ job, onSubmit }: Props) {
                 </span>
               }
             >
-              <Textarea
-                id="description"
-                rows={10}
-                placeholder="Paste the full job description…"
-                className="font-normal min-h-80 leading-relaxed"
-                {...form.register("description")}
+              <Controller
+                control={form.control}
+                name="description"
+                render={({ field }) => (
+                  <JobDescriptionEditor
+                    value={field.value || ""}
+                    onChange={field.onChange}
+                    onBlur={field.onBlur}
+                  />
+                )}
               />
             </Field>
           </div>
